@@ -1,3 +1,77 @@
 <resources>
     <string name="app_name">RBApp</string>
+    <string name="bank_name">RB Bank</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">Home</string>
+    <string name="tab_payments">Payments</string>
+    <string name="tab_cards">Cards</string>
+    <string name="tab_profile">Profile</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to view your accounts.</string>
+    <string name="login_username_label">Username</string>
+    <string name="login_username_hint">Enter your username</string>
+    <string name="login_password_label">Password</string>
+    <string name="login_password_hint">Enter your password</string>
+    <string name="login_username_required">Enter your username</string>
+    <string name="login_password_required">Enter your password</string>
+    <string name="login_password_cleared">Password was cleared for your security.</string>
+    <string name="login_show_password">Show password</string>
+    <string name="login_hide_password">Hide password</string>
+    <string name="login_button">Log in</string>
+    <string name="login_in_progress">Signing in</string>
+    <string name="login_invalid_title">Incorrect username or password</string>
+    <string name="login_invalid_message">Check the demo details below and try again.</string>
+    <string name="login_demo_title">Demo account</string>
+    <string name="login_demo_credentials">Username: testuser · Password: Password123</string>
+    <string name="login_demo_disclaimer">This is a demo app. Don\'t enter real banking details.</string>
+
+    <!-- Home -->
+    <string name="home_loading">Loading your accounts…</string>
+    <string name="home_welcome">Welcome back,</string>
+    <string name="home_username">Username</string>
+    <string name="home_email">Email</string>
+    <string name="home_your_accounts">Your accounts</string>
+    <plurals name="home_account_count">
+        <item quantity="one">%d account</item>
+        <item quantity="other">%d accounts</item>
+    </plurals>
+    <string name="home_pull_to_refresh">Pull down to refresh</string>
+    <string name="home_refresh_failed">Couldn\'t refresh. Showing your last loaded details.</string>
+
+    <!-- Accounts -->
+    <string name="account_type_current">Current Account</string>
+    <string name="account_type_savings">Savings Account</string>
+    <string name="account_type_credit_card">Credit Card</string>
+    <string name="account_available">Available</string>
+    <string name="account_available_credit">Available credit</string>
+    <string name="account_row_description">%1$s ending in %2$s, %4$s %3$s</string>
+
+    <!-- Errors -->
+    <string name="error_title">We couldn\'t load your details</string>
+    <string name="error_network">Check your internet connection, then try again.</string>
+    <string name="error_server">Our service isn\'t responding right now. Please try again shortly.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_try_again">Try again</string>
+
+    <!-- Payments -->
+    <string name="payments_title">Payments are on the way</string>
+    <string name="payments_message">Soon you\'ll be able to send money and pay bills from here.</string>
+
+    <!-- Cards -->
+    <string name="cards_type_credit">CREDIT</string>
+    <string name="cards_coming_soon_title">Card controls are coming soon</string>
+    <string name="cards_coming_soon_message">Freezing a card, viewing your PIN and setting limits will live here.</string>
+    <string name="cards_card_description">Credit card ending in 9 0 1 2</string>
+
+    <!-- Profile -->
+    <string name="profile_email">Email</string>
+    <string name="profile_phone">Phone</string>
+    <string name="profile_website">Website</string>
+    <string name="profile_address">Address</string>
+    <string name="profile_company">Company</string>
+    <string name="profile_logout">Log out</string>
+    <string name="profile_loading">Loading your profile…</string>
 </resources>
