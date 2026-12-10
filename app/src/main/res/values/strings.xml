@@ -24,9 +24,6 @@
     <string name="login_in_progress">Signing in</string>
     <string name="login_invalid_title">Incorrect username or password</string>
     <string name="login_invalid_message">Check the demo details below and try again.</string>
-    <string name="login_demo_title">Demo account</string>
-    <string name="login_demo_credentials">Username: testuser · Password: Password123</string>
-    <string name="login_demo_disclaimer">This is a demo app. Don\'t enter real banking details.</string>
 
     <!-- Home -->
     <string name="home_loading">Loading your accounts…</string>
@@ -48,6 +45,19 @@
     <string name="account_available">Available</string>
     <string name="account_available_credit">Available credit</string>
     <string name="account_row_description">%1$s ending in %2$s, %4$s %3$s</string>
+
+    <!-- Account details -->
+    <string name="account_details_title">Account details</string>
+    <string name="account_details_type">Account type</string>
+    <string name="account_details_number">Account number</string>
+    <string name="account_details_ending_in">ending in %1$s</string>
+    <string name="account_details_currency">Currency</string>
+    <string name="account_details_recent_transactions">Recent transactions</string>
+    <string name="account_details_no_transactions">No recent transactions.</string>
+    <string name="account_details_not_found">We couldn\'t find this account.</string>
+    <string name="transaction_credit_description">%1$s, received %2$s on %3$s</string>
+    <string name="transaction_debit_description">%1$s, paid %2$s on %3$s</string>
+    <string name="navigate_back">Back</string>
 
     <!-- Errors -->
     <string name="error_title">We couldn\'t load your details</string>
