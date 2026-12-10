@@ -16,9 +16,6 @@ class SessionManager @Inject constructor() {
     private val _username = MutableStateFlow<String?>(null)
     val username: StateFlow<String?> = _username.asStateFlow()
 
-    val isLoggedIn: Boolean
-        get() = _username.value != null
-
     fun start(username: String) {
         _username.value = username
     }
