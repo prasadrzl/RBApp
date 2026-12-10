@@ -21,9 +21,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Singleton so Home and Profile share one in-memory copy of the customer:
- * switching tabs doesn't trigger another network call, and a refresh on
- * one screen reaches the other through [customer].
+ * One shared copy of the customer for the whole app, so Home and Profile show the same data.
+ * Opening Profile after Home needs no new API call, and a refresh on Home updates Profile too.
  */
 @Singleton
 class CustomerRepositoryImpl @Inject constructor(

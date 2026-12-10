@@ -32,8 +32,7 @@ class ProfileViewModel @Inject constructor(
 
     private val sessionState = MutableStateFlow(SessionState())
 
-    // Logout clears the cached customer before navigation happens; keeping the
-    // last one avoids flashing the loading spinner on the way out.
+    // Logout clears the customer before we leave the screen; keeping the last one avoids a spinner flash.
     private var lastCustomer: Customer? = null
 
     val uiState: StateFlow<ProfileUiState> =

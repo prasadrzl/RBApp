@@ -6,16 +6,12 @@ import kotlinx.coroutines.flow.StateFlow
 
 interface CustomerRepository {
     /**
-     * Single source of truth for the logged-in customer: null until the first
-     * successful load and after logout. Every screen that shows the customer
-     * observes this, so a refresh on one screen updates the others.
+     * The logged-in customer, or null before the first load and after logout.
+     * Screens watch this to stay up to date.
      */
     val customer: StateFlow<Customer?>
 
-    /**
-     * Loads the customer (from cache unless [forceRefresh] or nothing is cached yet).
-     * On success [customer] is updated too; the result is mainly for error handling.
-     */
+    /** Loads the customer, using the saved copy unless [forceRefresh] is true. Success also updates [customer]. */
     suspend fun getCustomer(forceRefresh: Boolean = false): Result<Customer>
 
     suspend fun clearCache()

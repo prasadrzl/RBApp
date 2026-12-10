@@ -7,11 +7,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
-/**
- * Combines the cached customer with their accounts. Emits again whenever the
- * customer changes (load, refresh, logout); null means nothing is loaded yet.
- * Loading itself is triggered through [CustomerRepository.getCustomer].
- */
+/** Customer plus their accounts, updated whenever the customer changes. Null until the customer is loaded. */
 class GetAccountSummaryUseCase @Inject constructor(
     private val customerRepository: CustomerRepository,
     private val accountsRepository: AccountsRepository,

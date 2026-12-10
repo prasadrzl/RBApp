@@ -20,7 +20,7 @@ class AccountDetailsViewModel @Inject constructor(
     private val accountId: String =
         checkNotNull(savedStateHandle[AccountDetailsRoute.ACCOUNT_ID_KEY]) { "accountId is missing" }
 
-    // Loads when the screen starts collecting; nothing runs in init.
+    // Loads when the screen appears, not in init.
     val uiState: StateFlow<AccountDetailsUiState> = flow {
         val account = accountsRepository.getAccount(accountId)
         emit(

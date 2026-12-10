@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Banking app: nothing may leave the device through backup.
-    allowBackup="false" stops cloud backup, but on Android 12+ device-to-device
-    transfer is controlled separately, so both are excluded here.
+    Banking app: no data may leave the device. Blocks both cloud backup
+    and phone-to-phone transfer (Android 12+ controls them separately).
 -->
 <data-extraction-rules>
     <cloud-backup>

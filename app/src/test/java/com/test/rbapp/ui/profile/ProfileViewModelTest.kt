@@ -30,7 +30,7 @@ class ProfileViewModelTest {
     private val customerRepository = FakeCustomerRepository()
     private val authRepository: AuthRepository = mockk(relaxed = true)
 
-    // Lazy: viewModelScope must be created after MainDispatcherRule has set Dispatchers.Main.
+    // Lazy, so the ViewModel is created after MainDispatcherRule has set up the test dispatcher.
     private val viewModel by lazy {
         ProfileViewModel(
             customerRepository = customerRepository,

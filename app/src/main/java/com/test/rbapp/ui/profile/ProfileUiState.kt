@@ -6,7 +6,7 @@ import com.test.rbapp.util.ErrorType
 data class ProfileUiState(
     val customer: CustomerState = CustomerState.Loading,
     val isLoggingOut: Boolean = false,
-    /** One-off navigation modelled as state: the screen navigates when this turns true. */
+    /** When this becomes true, the screen goes back to Login. */
     val isLoggedOut: Boolean = false,
 )
 

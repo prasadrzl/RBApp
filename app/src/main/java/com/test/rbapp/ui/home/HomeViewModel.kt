@@ -24,7 +24,7 @@ class HomeViewModel @Inject constructor(
     private val customerRepository: CustomerRepository,
 ) : ViewModel() {
 
-    /** Request status only; the data itself comes from the repository's flow. */
+    /** Loading and error status only; the data itself comes from the repository. */
     private data class LoadState(
         val error: ErrorType? = null,
         val isRefreshing: Boolean = false,
@@ -47,11 +47,9 @@ class HomeViewModel @Inject constructor(
                 else -> HomeUiState.Loading
             }
         }
-            // Load when the screen starts collecting, not in init. The repository
-            // cache makes this free when data is already there (tab switches,
-            // coming back from the background).
+            // Load when the screen appears, not in init. If the data is already saved, no API call is made.
             .onStart { load(forceRefresh = false) }
-            // Keeps the upstream alive for 5 s so a rotation doesn't restart it.
+            // Waits 5 s before stopping, so rotating the phone doesn't reload.
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState.Loading)
 
     fun retry() {
@@ -71,8 +69,7 @@ class HomeViewModel @Inject constructor(
             val result = customerRepository.getCustomer(forceRefresh)
             loadState.value = when (result) {
                 is Result.Success -> LoadState()
-                // If data is already on screen, uiState keeps showing it and only
-                // flags the failed refresh; otherwise it shows the error screen.
+                // With data on screen, a failed refresh only shows a banner; otherwise the error screen shows.
                 is Result.Error -> LoadState(error = result.type, refreshFailed = loadState.value.isRefreshing)
             }
         }

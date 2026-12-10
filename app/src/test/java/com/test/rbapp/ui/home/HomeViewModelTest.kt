@@ -37,8 +37,7 @@ class HomeViewModelTest {
         customerRepository = customerRepository,
     )
 
-    // uiState uses WhileSubscribed, so nothing loads until someone collects it,
-    // just like on screen. backgroundScope stops the collector when the test ends.
+    // Like the real screen, the ViewModel only loads once someone watches uiState.
     private fun TestScope.collect(viewModel: HomeViewModel) {
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
     }

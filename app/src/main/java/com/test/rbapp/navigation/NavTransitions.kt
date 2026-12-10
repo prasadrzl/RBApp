@@ -13,13 +13,8 @@ import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination.Companion.hasRoute
 
 /**
- * Screen transitions for both NavHosts.
- *
- * Navigation Compose's default predictive-back animation scales the leaving screen
- * down to 70% ("zoom out"). These replace it: drilling into a screen slides
- * horizontally, everything else (tab switches, Login ↔ Main) cross-fades. The
- * predictive versions reuse the same animations, so a back swipe moves the screen
- * with the finger instead of shrinking it.
+ * Screen animations for the app. Opening Account details slides; everything else fades.
+ * Replaces the default back animation, which shrinks the screen ("zoom out").
  */
 object NavTransitions {
 
@@ -72,7 +67,7 @@ object NavTransitions {
         }
     }
 
-    // Used while a back gesture is in progress; the swipe edge isn't needed.
+    // Used during a back swipe, so the screen follows the finger.
     val predictivePopEnter: AnimatedContentTransitionScope<NavBackStackEntry>.(Int) -> EnterTransition =
         { popEnter() }
 

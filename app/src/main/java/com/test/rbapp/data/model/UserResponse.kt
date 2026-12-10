@@ -2,7 +2,7 @@ package com.test.rbapp.data.model
 
 import kotlinx.serialization.Serializable
 
-// Only the fields the app uses; the rest (geo, catchPhrase…) are ignored by the Json config.
+// Only the fields the app uses; other API fields (geo, catchPhrase…) are ignored.
 @Serializable
 data class UserResponse(
     val id: Int,
