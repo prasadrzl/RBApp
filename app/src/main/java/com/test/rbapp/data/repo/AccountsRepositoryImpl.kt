@@ -10,11 +10,11 @@ class AccountsRepositoryImpl @Inject constructor(
     private val dataSource: MockAccountsDataSource,
 ) : AccountsRepository {
 
-    override fun getAccounts(): List<Account> = dataSource.getAccounts()
+    override suspend fun getAccounts(): List<Account> = dataSource.getAccounts()
 
-    override fun getAccount(accountId: String): Account? =
+    override suspend fun getAccount(accountId: String): Account? =
         dataSource.getAccounts().firstOrNull { it.id == accountId }
 
-    override fun getRecentTransactions(accountId: String): List<Transaction> =
+    override suspend fun getRecentTransactions(accountId: String): List<Transaction> =
         dataSource.getTransactions(accountId).sortedByDescending { it.date }
 }

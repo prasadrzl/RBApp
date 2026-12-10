@@ -5,21 +5,39 @@ import com.test.rbapp.data.local.MockAccountsDataSource
 import com.test.rbapp.data.repo.AccountsRepositoryImpl
 import com.test.rbapp.domain.model.AccountType
 import com.test.rbapp.navigation.AccountDetailsRoute
+import com.test.rbapp.utils.MainDispatcherRule
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Rule
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class AccountDetailsViewModelTest {
+
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
 
     private val repository = AccountsRepositoryImpl(MockAccountsDataSource())
 
-    private fun createViewModel(accountId: String) = AccountDetailsViewModel(
-        savedStateHandle = SavedStateHandle(mapOf(AccountDetailsRoute.ACCOUNT_ID_KEY to accountId)),
-        accountsRepository = repository,
-    )
+    /** Creates the ViewModel, collects its state like the screen does, and returns the loaded state. */
+    private fun TestScope.loadState(accountId: String): AccountDetailsUiState {
+        val viewModel = AccountDetailsViewModel(
+            savedStateHandle = SavedStateHandle(mapOf(AccountDetailsRoute.ACCOUNT_ID_KEY to accountId)),
+            accountsRepository = repository,
+        )
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+        return viewModel.uiState.value
+    }
 
     @Test
-    fun `known account shows its details and transactions`() {
-        val state = createViewModel("savings-5678").uiState.value as AccountDetailsUiState.Success
+    fun `known account shows its details and transactions`() = runTest {
+        val state = loadState("savings-5678") as AccountDetailsUiState.Success
 
         assertEquals(AccountType.SAVINGS, state.account.type)
         assertEquals("5678", state.account.lastFourDigits)
@@ -27,17 +45,15 @@ class AccountDetailsViewModelTest {
     }
 
     @Test
-    fun `transactions are newest first`() {
-        val state = createViewModel("current-1234").uiState.value as AccountDetailsUiState.Success
+    fun `transactions are newest first`() = runTest {
+        val state = loadState("current-1234") as AccountDetailsUiState.Success
 
         val dates = state.transactions.map { it.date }
         assertEquals(dates.sortedDescending(), dates)
     }
 
     @Test
-    fun `unknown account id shows not found`() {
-        val viewModel = createViewModel("does-not-exist")
-
-        assertEquals(AccountDetailsUiState.NotFound, viewModel.uiState.value)
+    fun `unknown account id shows not found`() = runTest {
+        assertEquals(AccountDetailsUiState.NotFound, loadState("does-not-exist"))
     }
 }

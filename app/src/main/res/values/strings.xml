@@ -23,11 +23,11 @@
     <string name="login_button">Log in</string>
     <string name="login_in_progress">Signing in</string>
     <string name="login_invalid_title">Incorrect username or password</string>
-    <string name="login_invalid_message">Check the demo details below and try again.</string>
+    <string name="login_invalid_message">Check your username and password, then try again.</string>
 
     <!-- Home -->
     <string name="home_loading">Loading your accounts…</string>
-    <string name="home_welcome">Welcome back,</string>
+    <string name="home_welcome">Welcome back</string>
     <string name="home_username">Username</string>
     <string name="home_email">Email</string>
     <string name="home_your_accounts">Your accounts</string>
@@ -48,6 +48,7 @@
 
     <!-- Account details -->
     <string name="account_details_title">Account details</string>
+    <string name="account_details_loading">Loading account…</string>
     <string name="account_details_type">Account type</string>
     <string name="account_details_number">Account number</string>
     <string name="account_details_ending_in">ending in %1$s</string>

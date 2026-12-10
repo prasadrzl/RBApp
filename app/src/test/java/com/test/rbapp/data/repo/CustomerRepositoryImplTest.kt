@@ -14,6 +14,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import retrofit2.HttpException
@@ -104,5 +105,28 @@ class CustomerRepositoryImplTest {
         repository.getCustomer()
 
         coVerify(exactly = 2) { api.getUsers() }
+    }
+
+    @Test
+    fun `successful load publishes the customer to observers`() = runTest {
+        coEvery { api.getUsers() } returns listOf(firstUser)
+        assertNull(repository.customer.value)
+
+        repository.getCustomer()
+
+        assertEquals("Leanne Graham", repository.customer.value?.name)
+    }
+
+    @Test
+    fun `failed refresh keeps the last customer and clearing removes it`() = runTest {
+        coEvery { api.getUsers() } returns listOf(firstUser)
+        repository.getCustomer()
+
+        coEvery { api.getUsers() } throws IOException("offline")
+        repository.getCustomer(forceRefresh = true)
+        assertEquals("Leanne Graham", repository.customer.value?.name)
+
+        repository.clearCache()
+        assertNull(repository.customer.value)
     }
 }

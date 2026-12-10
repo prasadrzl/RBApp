@@ -9,7 +9,16 @@ import com.test.rbapp.ui.login.LoginScreen
 
 @Composable
 fun AppNavGraph(navController: NavHostController = rememberNavController()) {
-    NavHost(navController = navController, startDestination = LoginRoute) {
+    NavHost(
+        navController = navController,
+        startDestination = LoginRoute,
+        enterTransition = NavTransitions.enter,
+        exitTransition = NavTransitions.exit,
+        popEnterTransition = NavTransitions.popEnter,
+        popExitTransition = NavTransitions.popExit,
+        predictivePopEnterTransition = NavTransitions.predictivePopEnter,
+        predictivePopExitTransition = NavTransitions.predictivePopExit,
+    ) {
         composable<LoginRoute> {
             LoginScreen(
                 onLoginSuccess = {

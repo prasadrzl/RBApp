@@ -4,6 +4,8 @@ import com.test.rbapp.domain.model.Account
 import com.test.rbapp.domain.model.Transaction
 
 sealed interface AccountDetailsUiState {
+    data object Loading : AccountDetailsUiState
+
     data class Success(
         val account: Account,
         val transactions: List<Transaction>,

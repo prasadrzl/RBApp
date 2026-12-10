@@ -1,8 +1,5 @@
 package com.test.rbapp.navigation
 
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -17,8 +14,6 @@ import com.test.rbapp.ui.home.HomeScreen
 import com.test.rbapp.ui.payments.PaymentsScreen
 import com.test.rbapp.ui.profile.ProfileScreen
 
-private const val TAB_FADE_MS = 150
-
 @Composable
 fun MainScreen(onLogout: () -> Unit) {
     val tabNavController = rememberNavController()
@@ -28,8 +23,12 @@ fun MainScreen(onLogout: () -> Unit) {
             navController = tabNavController,
             startDestination = HomeGraph,
             modifier = Modifier.padding(innerPadding),
-            enterTransition = { fadeIn(tween(TAB_FADE_MS)) },
-            exitTransition = { fadeOut(tween(TAB_FADE_MS)) },
+            enterTransition = NavTransitions.enter,
+            exitTransition = NavTransitions.exit,
+            popEnterTransition = NavTransitions.popEnter,
+            popExitTransition = NavTransitions.popExit,
+            predictivePopEnterTransition = NavTransitions.predictivePopEnter,
+            predictivePopExitTransition = NavTransitions.predictivePopExit,
         ) {
             navigation<HomeGraph>(startDestination = HomeRoute) {
                 composable<HomeRoute> {

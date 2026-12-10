@@ -28,7 +28,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -55,10 +57,16 @@ fun ProfileScreen(
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val currentOnLogout by rememberUpdatedState(onLogout)
+
+    LaunchedEffect(uiState.isLoggedOut) {
+        if (uiState.isLoggedOut) currentOnLogout()
+    }
+
     ProfileContent(
         uiState = uiState,
         onRetry = viewModel::retry,
-        onLogout = { viewModel.logout(onLoggedOut = onLogout) },
+        onLogout = viewModel::logout,
     )
 }
 
@@ -73,20 +81,21 @@ fun ProfileContent(
         ScreenTitle(stringResource(R.string.tab_profile))
 
         Box(modifier = Modifier.weight(1f)) {
-            when (uiState) {
-                ProfileUiState.Loading -> LoadingScreen(stringResource(R.string.profile_loading))
-                is ProfileUiState.Error -> ErrorScreen(
+            when (val customer = uiState.customer) {
+                CustomerState.Loading -> LoadingScreen(stringResource(R.string.profile_loading))
+                is CustomerState.Error -> ErrorScreen(
                     title = stringResource(R.string.error_title),
-                    message = stringResource(uiState.type.toMessageRes()),
+                    message = stringResource(customer.type.toMessageRes()),
                     onRetry = onRetry,
                 )
-                is ProfileUiState.Success -> ProfileDetails(uiState.customer)
+                is CustomerState.Loaded -> ProfileDetails(customer.customer)
             }
         }
 
         // Always available, even if the profile failed to load.
         OutlinedButton(
             onClick = onLogout,
+            enabled = !uiState.isLoggingOut,
             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
             modifier = Modifier
                 .fillMaxWidth()
@@ -182,16 +191,18 @@ private fun ProfileDetailRow(icon: ImageVector, label: String, value: String) {
 private fun ProfileContentPreview() {
     RBAppTheme {
         ProfileContent(
-            uiState = ProfileUiState.Success(
-                Customer(
-                    id = 1,
-                    name = "Leanne Graham",
-                    username = "Bret",
-                    email = "Sincere@april.biz",
-                    phone = "1-770-736-8031 x56442",
-                    website = "hildegard.org",
-                    address = "Kulas Light, Apt. 556, Gwenborough, 92998-3874",
-                    companyName = "Romaguera-Crona",
+            uiState = ProfileUiState(
+                customer = CustomerState.Loaded(
+                    Customer(
+                        id = 1,
+                        name = "Leanne Graham",
+                        username = "Bret",
+                        email = "Sincere@april.biz",
+                        phone = "1-770-736-8031 x56442",
+                        website = "hildegard.org",
+                        address = "Kulas Light, Apt. 556, Gwenborough, 92998-3874",
+                        companyName = "Romaguera-Crona",
+                    ),
                 ),
             ),
             onRetry = {},

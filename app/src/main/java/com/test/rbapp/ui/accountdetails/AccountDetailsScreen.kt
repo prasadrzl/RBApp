@@ -57,6 +57,7 @@ import com.test.rbapp.util.CurrencyFormatter
 import com.test.rbapp.util.DateFormatter
 import com.test.rbapp.util.ui.balanceLabelRes
 import com.test.rbapp.util.ui.icon
+import com.test.rbapp.util.ui.LoadingScreen
 import com.test.rbapp.util.ui.labelRes
 import com.test.rbapp.util.ui.maskAccountNumber
 import com.test.rbapp.util.ui.spokenDigits
@@ -78,7 +79,12 @@ fun AccountDetailsContent(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.fillMaxSize()) {
+    // Opaque background so Home doesn't show through while this screen slides.
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+    ) {
         TopAppBar(
             title = { Text(stringResource(R.string.account_details_title)) },
             navigationIcon = {
@@ -97,6 +103,7 @@ fun AccountDetailsContent(
         )
 
         when (uiState) {
+            AccountDetailsUiState.Loading -> LoadingScreen(stringResource(R.string.account_details_loading))
             is AccountDetailsUiState.Success -> AccountDetailsList(uiState)
             AccountDetailsUiState.NotFound -> AccountNotFound()
         }
@@ -261,7 +268,7 @@ private fun TransactionRow(transaction: Transaction) {
                 .clip(CircleShape)
                 .background(
                     if (isCredit) MaterialTheme.colorScheme.primaryContainer
-                    else MaterialTheme.colorScheme.surfaceVariant,
+                    else MaterialTheme.colorScheme.background,
                 ),
             contentAlignment = Alignment.Center,
         ) {

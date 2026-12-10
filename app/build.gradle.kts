@@ -24,8 +24,10 @@ android {
 
     buildTypes {
         release {
+            // R8: shrinks, optimizes and obfuscates release builds.
+            // Retrofit, OkHttp and kotlinx.serialization ship their own keep rules.
             optimization {
-                enable = false
+                enable = true
             }
         }
     }

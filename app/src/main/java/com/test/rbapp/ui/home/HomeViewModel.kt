@@ -2,63 +2,78 @@ package com.test.rbapp.ui.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.test.rbapp.domain.HomeUseCase
+import com.test.rbapp.domain.GetAccountSummaryUseCase
+import com.test.rbapp.domain.repository.CustomerRepository
 import com.test.rbapp.ui.home.state.HomeUiState
+import com.test.rbapp.util.ErrorType
 import com.test.rbapp.util.Result
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val homeUseCase: HomeUseCase,
+    getAccountSummary: GetAccountSummaryUseCase,
+    private val customerRepository: CustomerRepository,
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow<HomeUiState>(HomeUiState.Loading)
-    val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
+    /** Request status only; the data itself comes from the repository's flow. */
+    private data class LoadState(
+        val error: ErrorType? = null,
+        val isRefreshing: Boolean = false,
+        val refreshFailed: Boolean = false,
+    )
 
+    private val loadState = MutableStateFlow(LoadState())
     private var loadJob: Job? = null
 
-    init {
-        // Loading here (not from the composable) means rotation and tab switches
-        // reuse this ViewModel instead of calling the API again.
-        loadAccountSummary(forceRefresh = false)
-    }
+    val uiState: StateFlow<HomeUiState> =
+        combine(getAccountSummary(), loadState) { summary, load ->
+            when {
+                summary != null -> HomeUiState.Success(
+                    customer = summary.customer,
+                    accounts = summary.accounts,
+                    isRefreshing = load.isRefreshing,
+                    refreshFailed = load.refreshFailed,
+                )
+                load.error != null -> HomeUiState.Error(load.error)
+                else -> HomeUiState.Loading
+            }
+        }
+            // Load when the screen starts collecting, not in init. The repository
+            // cache makes this free when data is already there (tab switches,
+            // coming back from the background).
+            .onStart { load(forceRefresh = false) }
+            // Keeps the upstream alive for 5 s so a rotation doesn't restart it.
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState.Loading)
 
     fun retry() {
-        _uiState.value = HomeUiState.Loading
-        loadAccountSummary(forceRefresh = true)
+        loadState.value = LoadState()
+        load(forceRefresh = true)
     }
 
     fun refresh() {
-        val current = _uiState.value as? HomeUiState.Success ?: return
-        if (current.isRefreshing) return
-        _uiState.value = current.copy(isRefreshing = true, refreshFailed = false)
-        loadAccountSummary(forceRefresh = true)
+        if (uiState.value !is HomeUiState.Success || loadState.value.isRefreshing) return
+        loadState.value = LoadState(isRefreshing = true)
+        load(forceRefresh = true)
     }
 
-    private fun loadAccountSummary(forceRefresh: Boolean) {
+    private fun load(forceRefresh: Boolean) {
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
-            val result = homeUseCase(forceRefresh)
-            _uiState.value = when (result) {
-                is Result.Success -> HomeUiState.Success(
-                    customer = result.data.customer,
-                    accounts = result.data.accounts,
-                )
-                is Result.Error -> {
-                    val current = _uiState.value
-                    if (current is HomeUiState.Success) {
-                        // A failed pull-to-refresh keeps the data already on screen.
-                        current.copy(isRefreshing = false, refreshFailed = true)
-                    } else {
-                        HomeUiState.Error(result.type)
-                    }
-                }
+            val result = customerRepository.getCustomer(forceRefresh)
+            loadState.value = when (result) {
+                is Result.Success -> LoadState()
+                // If data is already on screen, uiState keeps showing it and only
+                // flags the failed refresh; otherwise it shows the error screen.
+                is Result.Error -> LoadState(error = result.type, refreshFailed = loadState.value.isRefreshing)
             }
         }
     }
