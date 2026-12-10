@@ -37,8 +37,8 @@ import com.test.rbapp.ui.theme.RBAppTheme
 import com.test.rbapp.ui.theme.Spacing
 import com.test.rbapp.util.ui.ScreenTitle
 
-private val CardBackground = Color(0xFF151A2E)
-private val CardChip = Color(0xFFD9DCE3)
+private val CardBackground = Color(0xFF172660)
+private val CardChip = Color(0xFF726253)
 
 @Composable
 fun CardsScreen(modifier: Modifier = Modifier) {

@@ -63,8 +63,6 @@ class ProfileViewModel @Inject constructor(
         if (sessionState.value.isLoggingOut || sessionState.value.isLoggedOut) return
         sessionState.update { it.copy(isLoggingOut = true) }
         viewModelScope.launch {
-            // Waits for the cache to be cleared before the screen is told to
-            // navigate, so leaving the screen can't cancel the logout half-way.
             logoutUseCase()
             sessionState.update { it.copy(isLoggingOut = false, isLoggedOut = true) }
         }
