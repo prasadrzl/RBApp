@@ -1,7 +1,9 @@
 # RB Bank – Retail Banking Demo (Android)
 
 A small retail-banking app built with Kotlin and Jetpack Compose: splash, mock login,
-an account summary loaded from a public API, account details, and a profile with logout.
+an account summary loaded from a public API ([JSONPlaceholder](https://jsonplaceholder.typicode.com/users)),
+account details, and a profile with logout.
+
 ## Run it
 
 1. Open the project in Android Studio and let Gradle sync (JDK 17).
