@@ -9,7 +9,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import com.test.rbapp.ui.accountdetails.AccountDetailsScreen
 import com.test.rbapp.ui.cards.CardsScreen
 import com.test.rbapp.ui.home.HomeScreen
 import com.test.rbapp.ui.payments.PaymentsScreen
@@ -24,12 +26,23 @@ fun MainScreen(onLogout: () -> Unit) {
     Scaffold(bottomBar = { BottomBar(tabNavController) }) { innerPadding ->
         NavHost(
             navController = tabNavController,
-            startDestination = HomeRoute,
+            startDestination = HomeGraph,
             modifier = Modifier.padding(innerPadding),
             enterTransition = { fadeIn(tween(TAB_FADE_MS)) },
             exitTransition = { fadeOut(tween(TAB_FADE_MS)) },
         ) {
-            composable<HomeRoute> { HomeScreen() }
+            navigation<HomeGraph>(startDestination = HomeRoute) {
+                composable<HomeRoute> {
+                    HomeScreen(
+                        onAccountClick = { accountId ->
+                            tabNavController.navigate(AccountDetailsRoute(accountId))
+                        },
+                    )
+                }
+                composable<AccountDetailsRoute> {
+                    AccountDetailsScreen(onBack = { tabNavController.navigateUp() })
+                }
+            }
             composable<PaymentsRoute> { PaymentsScreen() }
             composable<CardsRoute> { CardsScreen() }
             composable<ProfileRoute> { ProfileScreen(onLogout = onLogout) }

@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -24,9 +25,13 @@ fun BottomBar(navController: NavHostController) {
             NavigationBarItem(
                 selected = selected,
                 onClick = {
+                    if (selected) {
+                        // Tapping the current tab goes back to its first screen,
+                        // e.g. from Account details back to Home.
+                        navController.popToTabRoot(item.route)
+                        return@NavigationBarItem
+                    }
                     navController.navigate(item.route) {
-                        // Keep a single copy of each tab and remember its state
-                        // (scroll position, ViewModel) when switching away.
                         popUpTo(navController.graph.findStartDestination().id) {
                             saveState = true
                         }
@@ -44,4 +49,10 @@ fun BottomBar(navController: NavHostController) {
             )
         }
     }
+}
+
+private fun NavHostController.popToTabRoot(tabRoute: Any) {
+    val tab = graph.findNode(tabRoute) ?: return
+    val rootId = (tab as? NavGraph)?.findStartDestination()?.id ?: tab.id
+    popBackStack(rootId, inclusive = false)
 }

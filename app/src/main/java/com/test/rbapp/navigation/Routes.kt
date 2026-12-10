@@ -10,8 +10,20 @@ data object LoginRoute
 data object MainRoute
 
 // Bottom navigation tabs (nested graph inside MainRoute)
+
+/** The Home tab is its own graph so Account details stays under the Home tab. */
+@Serializable
+data object HomeGraph
+
 @Serializable
 data object HomeRoute
+
+@Serializable
+data class AccountDetailsRoute(val accountId: String) {
+    companion object {
+        const val ACCOUNT_ID_KEY = "accountId"
+    }
+}
 
 @Serializable
 data object PaymentsRoute

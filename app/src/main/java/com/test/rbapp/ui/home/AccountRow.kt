@@ -1,6 +1,5 @@
 package com.test.rbapp.ui.home
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,9 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AccountBalanceWallet
-import androidx.compose.material.icons.outlined.CreditCard
-import androidx.compose.material.icons.outlined.Savings
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -25,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -38,32 +34,39 @@ import com.test.rbapp.domain.model.AccountType
 import com.test.rbapp.ui.theme.RBAppTheme
 import com.test.rbapp.ui.theme.Spacing
 import com.test.rbapp.util.CurrencyFormatter
+import com.test.rbapp.util.ui.balanceLabelRes
+import com.test.rbapp.util.ui.icon
+import com.test.rbapp.util.ui.labelRes
+import com.test.rbapp.util.ui.maskAccountNumber
+import com.test.rbapp.util.ui.spokenDigits
 import java.math.BigDecimal
 
 @Composable
-fun AccountRow(account: Account, modifier: Modifier = Modifier) {
+fun AccountRow(
+    account: Account,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val typeLabel = stringResource(account.type.labelRes())
     val balance = CurrencyFormatter.format(account.balance, account.currencyCode)
-    val balanceLabel = stringResource(
-        if (account.type == AccountType.CREDIT_CARD) R.string.account_available_credit else R.string.account_available,
-    )
-    // Spaced digits so TalkBack reads "1 2 3 4" rather than "one thousand two hundred…"
+    val balanceLabel = stringResource(account.type.balanceLabelRes())
     val description = stringResource(
         R.string.account_row_description,
         typeLabel,
-        account.lastFourDigits.toList().joinToString(" "),
+        spokenDigits(account.lastFourDigits),
         balance,
         balanceLabel,
     )
 
     Card(
+        onClick = onClick,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        modifier = modifier
-            .fillMaxWidth()
-            .clearAndSetSemantics { contentDescription = description },
+        modifier = modifier.fillMaxWidth(),
     ) {
         Row(
-            modifier = Modifier.padding(Spacing.lg),
+            modifier = Modifier
+                .padding(Spacing.lg)
+                .clearAndSetSemantics { contentDescription = description },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
@@ -103,23 +106,14 @@ fun AccountRow(account: Account, modifier: Modifier = Modifier) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = Spacing.xs),
+            )
         }
     }
-}
-
-internal fun maskAccountNumber(lastFourDigits: String): String = "•••• $lastFourDigits"
-
-@StringRes
-private fun AccountType.labelRes(): Int = when (this) {
-    AccountType.CURRENT -> R.string.account_type_current
-    AccountType.SAVINGS -> R.string.account_type_savings
-    AccountType.CREDIT_CARD -> R.string.account_type_credit_card
-}
-
-private fun AccountType.icon(): ImageVector = when (this) {
-    AccountType.CURRENT -> Icons.Outlined.AccountBalanceWallet
-    AccountType.SAVINGS -> Icons.Outlined.Savings
-    AccountType.CREDIT_CARD -> Icons.Outlined.CreditCard
 }
 
 @Preview
@@ -127,12 +121,13 @@ private fun AccountType.icon(): ImageVector = when (this) {
 private fun AccountRowPreview() {
     RBAppTheme {
         AccountRow(
-            Account(
+            account = Account(
                 id = "1",
                 type = AccountType.CURRENT,
                 lastFourDigits = "1234",
                 balance = BigDecimal("5250.00"),
             ),
+            onClick = {},
         )
     }
 }

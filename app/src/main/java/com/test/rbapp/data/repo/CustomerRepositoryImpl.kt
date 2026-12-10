@@ -51,7 +51,7 @@ class CustomerRepositoryImpl @Inject constructor(
             Result.Error(ErrorType.UNKNOWN)
         }
     }
-    
+
     override suspend fun clearCache() = mutex.withLock {
         cachedCustomer = null
     }
