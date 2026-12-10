@@ -54,12 +54,16 @@ import com.test.rbapp.util.ui.toMessageRes
 import java.math.BigDecimal
 
 @Composable
-fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
+fun HomeScreen(
+    onAccountClick: (accountId: String) -> Unit,
+    viewModel: HomeViewModel = hiltViewModel(),
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     HomeContent(
         uiState = uiState,
         onRetry = viewModel::retry,
         onRefresh = viewModel::refresh,
+        onAccountClick = onAccountClick,
     )
 }
 
@@ -69,6 +73,7 @@ fun HomeContent(
     uiState: HomeUiState,
     onRetry: () -> Unit,
     onRefresh: () -> Unit,
+    onAccountClick: (accountId: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when (uiState) {
@@ -89,13 +94,16 @@ fun HomeContent(
             onRefresh = onRefresh,
             modifier = modifier.fillMaxSize(),
         ) {
-            AccountSummaryList(uiState)
+            AccountSummaryList(uiState, onAccountClick)
         }
     }
 }
 
 @Composable
-private fun AccountSummaryList(state: HomeUiState.Success) {
+private fun AccountSummaryList(
+    state: HomeUiState.Success,
+    onAccountClick: (accountId: String) -> Unit,
+) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(Spacing.lg),
@@ -108,7 +116,7 @@ private fun AccountSummaryList(state: HomeUiState.Success) {
         item { CustomerInfoCard(state.customer) }
         item { AccountsHeader(count = state.accounts.size) }
         items(state.accounts, key = { it.id }) { account ->
-            AccountRow(account)
+            AccountRow(account = account, onClick = { onAccountClick(account.id) })
         }
         item {
             Text(
@@ -249,6 +257,7 @@ private fun HomeContentPreview() {
             ),
             onRetry = {},
             onRefresh = {},
+            onAccountClick = {},
         )
     }
 }
