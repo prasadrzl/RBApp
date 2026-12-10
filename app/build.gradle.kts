@@ -24,8 +24,10 @@ android {
 
     buildTypes {
         release {
+            // R8: shrinks, optimizes and obfuscates release builds.
+            // Retrofit, OkHttp and kotlinx.serialization ship their own keep rules.
             optimization {
-                enable = false
+                enable = true
             }
         }
     }
@@ -61,6 +63,7 @@ dependencies {
     // DI
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    ksp(libs.kotlin.metadata)
     implementation(libs.androidx.hilt.navigation.compose)
 
     // Networking + async

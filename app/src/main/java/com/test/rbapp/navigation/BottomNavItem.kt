@@ -19,7 +19,7 @@ enum class BottomNavItem(
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector,
 ) {
-    HOME(HomeRoute, R.string.tab_home, Icons.Filled.Home, Icons.Outlined.Home),
+    HOME(HomeGraph, R.string.tab_home, Icons.Filled.Home, Icons.Outlined.Home),
     PAYMENTS(PaymentsRoute, R.string.tab_payments, Icons.Filled.SwapHoriz, Icons.Outlined.SwapHoriz),
     CARDS(CardsRoute, R.string.tab_cards, Icons.Filled.CreditCard, Icons.Outlined.CreditCard),
     PROFILE(ProfileRoute, R.string.tab_profile, Icons.Filled.Person, Icons.Outlined.Person),
