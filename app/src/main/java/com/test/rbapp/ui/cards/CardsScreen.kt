@@ -95,7 +95,7 @@ private fun CreditCardVisual() {
                 .background(CardChip),
         )
         Text(
-            text = "••••  ••••  ••••  9012",
+            text = "•••• ••••  •••• 9012",
             color = Color.White,
             style = MaterialTheme.typography.titleMedium,
         )

@@ -48,11 +48,11 @@ class CustomerRepositoryImpl @Inject constructor(
                 ?: return Result.Error(ErrorType.NO_DATA)
             _customer.value = customer
             Result.Success(customer)
-        } catch (e: IOException) {
+        } catch (_: IOException) {
             Result.Error(ErrorType.NETWORK)
-        } catch (e: HttpException) {
+        } catch (_: HttpException) {
             Result.Error(ErrorType.SERVER)
-        } catch (e: SerializationException) {
+        } catch (_: SerializationException) {
             Result.Error(ErrorType.UNKNOWN)
         }
     }

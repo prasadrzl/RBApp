@@ -15,6 +15,7 @@ import javax.inject.Inject
 @HiltViewModel
 class LoginViewModel @Inject constructor(
     private val loginUseCase: LoginUseCase,
+
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginUiState())

@@ -1,11 +1,17 @@
 package com.test.rbapp.navigation
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import com.test.rbapp.ui.accountdetails.AccountDetailsScreen
@@ -17,8 +23,14 @@ import com.test.rbapp.ui.profile.ProfileScreen
 @Composable
 fun MainScreen(onLogout: () -> Unit) {
     val tabNavController = rememberNavController()
+    val currentEntry by tabNavController.currentBackStackEntryAsState()
+    val showBottomBar = currentEntry?.destination?.hasRoute(AccountDetailsRoute::class) != true
 
-    Scaffold(bottomBar = { BottomBar(tabNavController) }) { innerPadding ->
+    Scaffold(bottomBar = {
+        AnimatedVisibility(visible = showBottomBar, enter = slideInVertically { it }, exit = slideOutVertically {it}) { }
+        BottomBar(tabNavController)
+    })
+    { innerPadding ->
         NavHost(
             navController = tabNavController,
             startDestination = HomeGraph,

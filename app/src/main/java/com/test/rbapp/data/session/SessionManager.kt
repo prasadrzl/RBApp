@@ -1,8 +1,5 @@
 package com.test.rbapp.data.session
 
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -13,14 +10,14 @@ import javax.inject.Singleton
 @Singleton
 class SessionManager @Inject constructor() {
 
-    private val _username = MutableStateFlow<String?>(null)
-    val username: StateFlow<String?> = _username.asStateFlow()
+    var username: String? = null
+        private set
 
     fun start(username: String) {
-        _username.value = username
+        this.username = username
     }
 
     fun clear() {
-        _username.value = null
+        username = null
     }
 }
